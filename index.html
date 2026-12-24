@@ -1,964 +1,234 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To My Queen, Lisa 👑</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,400&family=Italiana&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --luxury-gold: #d4af37;
-            --deep-gold: #b8860b;
-            --rich-black: #0a0a0a;
-            --charcoal: #1a1a1a;
-            --cream-white: #faf9f6;
-            --champagne: #f7e7ce;
-            --rose-gold: #b76e79;
-            --diamond-white: #f0f8ff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Raleway', sans-serif;
-            background: var(--rich-black);
-            color: var(--cream-white);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Animated luxury background */
-        .luxury-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(183, 110, 121, 0.06) 0%, transparent 50%),
-                linear-gradient(135deg, var(--rich-black) 0%, var(--charcoal) 100%);
-            z-index: 1;
-        }
-
-        /* Floating gold particles */
-        .gold-particle {
-            position: fixed;
-            width: 4px;
-            height: 4px;
-            background: var(--luxury-gold);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--luxury-gold);
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0;
-            animation: sparkle 8s infinite;
-        }
-
-        @keyframes sparkle {
-            0%, 100% {
-                opacity: 0;
-                transform: translate(0, 100vh) scale(0);
-            }
-            10% {
-                opacity: 1;
-                transform: translate(20px, 80vh) scale(1);
-            }
-            50% {
-                opacity: 0.8;
-                transform: translate(-30px, 40vh) scale(1.5);
-            }
-            90% {
-                opacity: 0.3;
-            }
-        }
-
-        /* Diamond sparkles */
-        .diamond-sparkle {
-            position: fixed;
-            font-size: 20px;
-            color: var(--diamond-white);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 2;
-            animation: diamondFloat 10s infinite;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
-        }
-
-        @keyframes diamondFloat {
-            0% {
-                opacity: 0;
-                transform: translate(0, 100vh) rotate(0deg) scale(0.5);
-            }
-            15% {
-                opacity: 1;
-            }
-            85% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-100px, -100px) rotate(360deg) scale(1.2);
-            }
-        }
-
-        /* Main container */
-        .main-container {
-            position: relative;
-            z-index: 10;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-        }
-
-        .royal-card {
-            background: linear-gradient(135deg, var(--charcoal) 0%, rgba(26, 26, 26, 0.95) 100%);
-            max-width: 950px;
-            width: 100%;
-            border: 2px solid var(--luxury-gold);
-            box-shadow: 
-                0 30px 90px rgba(212, 175, 55, 0.2),
-                0 0 100px rgba(212, 175, 55, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-            animation: fadeInScale 1.5s ease-out;
-        }
-
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        /* Decorative corners */
-        .corner-decoration {
-            position: absolute;
-            width: 80px;
-            height: 80px;
-            border-style: solid;
-            border-color: var(--luxury-gold);
-            animation: cornerFloat 4s ease-in-out infinite;
-        }
-
-        @keyframes cornerFloat {
-            0%, 100% {
-                opacity: 0.6;
-                filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.3));
-            }
-            50% {
-                opacity: 1;
-                filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
-            }
-        }
-
-        .corner-tl {
-            top: 0;
-            left: 0;
-            border-width: 3px 0 0 3px;
-            animation-delay: 0s;
-        }
-
-        .corner-tr {
-            top: 0;
-            right: 0;
-            border-width: 3px 3px 0 0;
-            animation-delay: 1s;
-        }
-
-        .corner-bl {
-            bottom: 0;
-            left: 0;
-            border-width: 0 0 3px 3px;
-            animation-delay: 2s;
-        }
-
-        .corner-br {
-            bottom: 0;
-            right: 0;
-            border-width: 0 3px 3px 0;
-            animation-delay: 3s;
-        }
-
-        /* Crown header */
-        .royal-header {
-            padding: 60px 60px 40px 60px;
-            text-align: center;
-            position: relative;
-            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
-        }
-
-        .crown-icon {
-            font-size: 80px;
-            background: linear-gradient(135deg, var(--luxury-gold), var(--deep-gold), var(--luxury-gold));
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 20px;
-            animation: crownGlow 3s ease-in-out infinite, shimmerBackground 3s ease-in-out infinite;
-            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
-        }
-
-        @keyframes shimmerBackground {
-            0%, 100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-        }
-
-        @keyframes crownGlow {
-            0%, 100% {
-                filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
-            }
-            50% {
-                filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
-            }
-        }
-
-        .greeting-label {
-            font-family: 'Italiana', serif;
-            font-size: 1.2rem;
-            color: var(--luxury-gold);
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            opacity: 0;
-            animation: fadeIn 1s forwards 0.5s;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-
-        .main-title {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--diamond-white), var(--luxury-gold), var(--diamond-white));
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            margin-bottom: 15px;
-            opacity: 0;
-            animation: fadeIn 1s forwards 0.7s, shimmerBackground 4s ease-in-out infinite;
-            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
-        }
-
-        .pet-name {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 2rem;
-            font-style: italic;
-            color: var(--rose-gold);
-            margin-bottom: 30px;
-            opacity: 0;
-            animation: fadeIn 1s forwards 0.9s;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            color: var(--champagne);
-            letter-spacing: 0.1em;
-            opacity: 0;
-            animation: fadeIn 1s forwards 1.1s;
-        }
-
-        /* Divider line */
-        .gold-divider {
-            width: 120px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--luxury-gold), transparent);
-            margin: 40px auto;
-            position: relative;
-            opacity: 0;
-            animation: fadeIn 1s forwards 1.3s, dividerPulse 3s ease-in-out infinite;
-        }
-
-        @keyframes dividerPulse {
-            0%, 100% {
-                box-shadow: 0 0 0 rgba(212, 175, 55, 0);
-            }
-            50% {
-                box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
-            }
-        }
-
-        .gold-divider::before,
-        .gold-divider::after {
-            content: '◆';
-            position: absolute;
-            top: -8px;
-            color: var(--luxury-gold);
-            font-size: 12px;
-        }
-
-        .gold-divider::before {
-            left: -15px;
-        }
-
-        .gold-divider::after {
-            right: -15px;
-        }
-
-        /* Content section */
-        .royal-content {
-            padding: 40px 70px 70px 70px;
-        }
-
-        .love-message {
-            font-size: 1.4rem;
-            line-height: 2;
-            color: var(--cream-white);
-            margin-bottom: 30px;
-            opacity: 0;
-            animation: fadeIn 1s forwards;
-            text-align: justify;
-        }
-
-        .love-message:nth-of-type(1) { animation-delay: 1.5s; }
-        .love-message:nth-of-type(2) { animation-delay: 1.7s; }
-        .love-message:nth-of-type(3) { animation-delay: 1.9s; }
-
-        .highlight-gold {
-            color: var(--luxury-gold);
-            font-weight: 600;
-            font-style: italic;
-            position: relative;
-            display: inline-block;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .highlight-gold:hover {
-            color: var(--diamond-white);
-            text-shadow: 0 0 10px var(--luxury-gold);
-            transform: scale(1.05);
-        }
-
-        /* Luxury quote box */
-        .luxury-quote {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(183, 110, 121, 0.1));
-            border: 2px solid var(--luxury-gold);
-            border-left-width: 6px;
-            padding: 40px;
-            margin: 50px 0;
-            position: relative;
-            opacity: 0;
-            animation: fadeIn 1s forwards 2.1s;
-        }
-
-        .luxury-quote::before {
-            content: '"';
-            position: absolute;
-            top: -20px;
-            left: 30px;
-            font-size: 120px;
-            font-family: Georgia, serif;
-            color: var(--luxury-gold);
-            opacity: 0.3;
-        }
-
-        .quote-title {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 1.6rem;
-            color: var(--luxury-gold);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .quote-text {
-            font-size: 1.5rem;
-            line-height: 1.9;
-            color: var(--cream-white);
-            text-align: center;
-            font-style: italic;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Appreciation section */
-        .appreciation-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin: 50px 0;
-            opacity: 0;
-            animation: fadeIn 1s forwards 2.3s;
-        }
-
-        .appreciation-card {
-            background: rgba(212, 175, 55, 0.05);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-
-        .appreciation-card:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: var(--luxury-gold);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
-        }
-
-        .appreciation-icon {
-            font-size: 40px;
-            color: var(--luxury-gold);
-            margin-bottom: 15px;
-        }
-
-        .appreciation-title {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 1.3rem;
-            color: var(--luxury-gold);
-            margin-bottom: 10px;
-        }
-
-        .appreciation-text {
-            font-size: 1rem;
-            color: var(--champagne);
-            line-height: 1.6;
-        }
-
-        /* Video section */
-        .video-section {
-            margin: 60px 0;
-            padding: 50px 40px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(183, 110, 121, 0.1));
-            border: 2px solid var(--luxury-gold);
-            border-radius: 12px;
-            position: relative;
-            opacity: 0;
-            animation: fadeIn 1s forwards 2.4s;
-            overflow: hidden;
-        }
-
-        .video-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
-            animation: videoGlow 5s ease-in-out infinite;
-        }
-
-        @keyframes videoGlow {
-            0%, 100% {
-                transform: scale(1) rotate(0deg);
-                opacity: 0.5;
-            }
-            50% {
-                transform: scale(1.2) rotate(180deg);
-                opacity: 0.8;
-            }
-        }
-
-        .video-title {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 2rem;
-            color: var(--luxury-gold);
-            text-align: center;
-            margin-bottom: 15px;
-            position: relative;
-            z-index: 1;
-            animation: titlePulse 2s ease-in-out infinite;
-        }
-
-        @keyframes titlePulse {
-            0%, 100% {
-                text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-            }
-            50% {
-                text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 30px rgba(212, 175, 55, 0.6);
-            }
-        }
-
-        .video-subtitle {
-            font-size: 1.2rem;
-            color: var(--champagne);
-            text-align: center;
-            margin-bottom: 30px;
-            font-style: italic;
-            position: relative;
-            z-index: 1;
-        }
-
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-            border: 3px solid var(--luxury-gold);
-            z-index: 1;
-            animation: videoFloat 3s ease-in-out infinite;
-        }
-
-        @keyframes videoFloat {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 8px;
-        }
-
-        /* Card entrance animation */
-        .appreciation-card {
-            animation: cardSlideIn 0.8s ease-out forwards;
-            opacity: 0;
-        }
-
-        .appreciation-card:nth-child(1) { animation-delay: 2.3s; }
-        .appreciation-card:nth-child(2) { animation-delay: 2.4s; }
-        .appreciation-card:nth-child(3) { animation-delay: 2.5s; }
-        .appreciation-card:nth-child(4) { animation-delay: 2.6s; }
-
-        @keyframes cardSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px) scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* Enhanced hover for cards */
-        .appreciation-card:hover .appreciation-icon {
-            animation: iconBounce 0.6s ease;
-        }
-
-        @keyframes iconBounce {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            25% {
-                transform: translateY(-10px);
-            }
-            50% {
-                transform: translateY(-5px);
-            }
-            75% {
-                transform: translateY(-8px);
-            }
-        }
-
-        /* Interactive button */
-        .royal-button {
-            display: block;
-            margin: 50px auto;
-            background: linear-gradient(135deg, var(--luxury-gold), var(--deep-gold));
-            border: none;
-            color: var(--rich-black);
-            padding: 20px 60px;
-            font-size: 1.2rem;
-            font-family: 'Raleway', sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            opacity: 0;
-            animation: fadeIn 1s forwards 2.5s;
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
-        }
-
-        .royal-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .royal-button:hover::before {
-            left: 100%;
-        }
-
-        .royal-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
-        }
-
-        /* Hidden final message */
-        .final-revelation {
-            display: none;
-            margin-top: 40px;
-            padding: 50px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(183, 110, 121, 0.15));
-            border: 3px solid var(--luxury-gold);
-            position: relative;
-            animation: revealMessage 1s ease-out;
-        }
-
-        @keyframes revealMessage {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .revelation-title {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 2.5rem;
-            color: var(--luxury-gold);
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: 700;
-        }
-
-        .revelation-text {
-            font-size: 1.5rem;
-            line-height: 2;
-            color: var(--cream-white);
-            text-align: center;
-        }
-
-        .hearts-line {
-            text-align: center;
-            font-size: 2.5rem;
-            margin: 30px 0;
-        }
-
-        /* Signature */
-        .royal-signature {
-            margin-top: 70px;
-            padding-top: 50px;
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
-            text-align: center;
-            opacity: 0;
-            animation: fadeIn 1s forwards 2.7s;
-        }
-
-        .signature-line {
-            font-size: 1.2rem;
-            color: var(--champagne);
-            margin-bottom: 15px;
-        }
-
-        .signature-name {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 2rem;
-            color: var(--luxury-gold);
-            font-style: italic;
-            font-weight: 600;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .royal-header,
-            .royal-content {
-                padding: 40px 30px;
-            }
-            
-            .main-title {
-                font-size: 3rem;
-            }
-            
-            .pet-name {
-                font-size: 1.5rem;
-            }
-            
-            .love-message,
-            .quote-text,
-            .revelation-text {
-                font-size: 1.2rem;
-            }
-            
-            .luxury-quote {
-                padding: 30px 25px;
-            }
-
-            .appreciation-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .final-revelation {
-                padding: 35px 25px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Luxury background -->
-    <div class="luxury-bg"></div>
-
-    <!-- Animated particles -->
-    <div id="goldParticles"></div>
-    <div id="diamondSparkles"></div>
-
-    <!-- Main content -->
-    <div class="main-container">
-        <div class="royal-card">
-            <!-- Decorative corners -->
-            <div class="corner-decoration corner-tl"></div>
-            <div class="corner-decoration corner-tr"></div>
-            <div class="corner-decoration corner-bl"></div>
-            <div class="corner-decoration corner-br"></div>
-
-            <!-- Header -->
-            <div class="royal-header">
-                <div class="crown-icon">
-                    <i class="fas fa-crown"></i>
-                </div>
-                <div class="greeting-label">To The Queen of My Heart</div>
-                <h1 class="main-title">Lisa PrinceWill<br>Awolayeofori</h1>
-                <p class="pet-name">My Sugar-Momma 💎</p>
-                <p class="subtitle">Valentine's Day 2026</p>
-            </div>
-
-            <div class="gold-divider"></div>
-
-            <!-- Content -->
-            <div class="royal-content">
-                <p class="love-message">
-                    My Beautiful Queen, where do I even begin? You are not just my girlfriend—you are my <span class="highlight-gold">backbone, my peace, my biggest blessing</span>. The way you hold me down, the way you support me, the way you believe in me even when I doubt myself... that's pure royalty.
-                </p>
-
-                <p class="love-message">
-                    They call you my "sugar-momma," but you know what? <span class="highlight-gold">That title is a badge of honor.</span> It shows the world that I have a woman who's got my back in every way—emotionally, mentally, and yes, even financially when I needed it most. You've invested in me, in us, in our future, and I'll spend the rest of my life making sure that investment pays off a million times over.
-                </p>
-
-                <div class="luxury-quote">
-                    <div class="quote-title">What You Mean to Me</div>
-                    <p class="quote-text">
-                        You're not just supporting me—you're building me. You're not just loving me—you're transforming me. Every sacrifice you've made, every time you've put us first, every moment you've chosen to believe in our vision... I see it all, and I appreciate you more than words can express.
-                    </p>
-                </div>
-
-                <div class="appreciation-grid">
-                    <div class="appreciation-card">
-                        <div class="appreciation-icon">🚀</div>
-                        <div class="appreciation-title">My Motivator</div>
-                        <p class="appreciation-text">You push me to dream bigger, work harder, and become the best version of myself.</p>
-                    </div>
-                    <div class="appreciation-card">
-                        <div class="appreciation-icon">💪</div>
-                        <div class="appreciation-title">My Strength</div>
-                        <p class="appreciation-text">When I'm weak, you're strong. You lift me up every single day.</p>
-                    </div>
-                    <div class="appreciation-card">
-                        <div class="appreciation-icon">🌟</div>
-                        <div class="appreciation-title">My Inspiration</div>
-                        <p class="appreciation-text">Your ambition, your drive, your hustle—it pushes me to be better.</p>
-                    </div>
-                    <div class="appreciation-card">
-                        <div class="appreciation-icon">❤️</div>
-                        <div class="appreciation-title">My Everything</div>
-                        <p class="appreciation-text">You're my partner, my lover, my best friend, my home.</p>
-                    </div>
-                </div>
-
-                <div class="video-section">
-                    <div class="video-title">
-                        <i class="fas fa-play-circle"></i> A Special Song for My Queen <i class="fas fa-play-circle"></i>
-                    </div>
-                    <p class="video-subtitle">This one captures everything I feel for you</p>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/q5URc13jOv0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                </div>
-
-                <p class="love-message">
-                    Lisa, you're a rare gem. A diamond in a world full of stones. The way you love me, the way you show up for me, the way you <span class="highlight-gold">never give up on us</span>—that's what makes you royalty. That's what makes you MY QUEEN. And I promise you, baby, I'm building an empire worthy of the queen you are.
-                </p>
-
-                <button class="royal-button" onclick="revealFinalMessage()">
-                    <i class="fas fa-heart"></i> Reveal My Promise <i class="fas fa-heart"></i>
-                </button>
-
-                <div class="final-revelation" id="finalRevelation">
-                    <div class="revelation-title">My Solemn Vow to You</div>
-                    <div class="hearts-line">👑 💎 💖 💎 👑</div>
-                    <p class="revelation-text">
-                        I promise to make you proud. I promise to become the man who not only matches your energy but elevates it. You've carried me when I couldn't walk—now watch me run with you. You've invested in me—now watch me multiply that investment a thousand times over.
-                        <br><br>
-                        <span class="highlight-gold">You will never regret believing in me.</span> I'm going to spoil you, pamper you, cherish you, and treat you like the absolute royalty you are. Every sacrifice you've made, every time you put us first, every moment you chose to stay—I'm going to make it all worth it.
-                        <br><br>
-                        You're not just my sugar-momma, Lisa. You're my Queen, my future, my forever. And I'm going to spend the rest of my life proving to you that you chose the right king.
-                        <br><br>
-                        Happy Valentine's Day, My Love. Thank you for being YOU. 👑💎
-                    </p>
-                </div>
-
-                <div class="royal-signature">
-                    <p class="signature-line">Forever Yours,</p>
-                    <p class="signature-name">Eniola 👑</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Create gold particles
-        function createGoldParticle() {
-            const container = document.getElementById('goldParticles');
-            const particle = document.createElement('div');
-            particle.classList.add('gold-particle');
-            particle.style.left = Math.random() * 100 + 'vw';
-            particle.style.animationDelay = Math.random() * 5 + 's';
-            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
-            
-            container.appendChild(particle);
-
-            setTimeout(() => {
-                particle.remove();
-            }, 10000);
-        }
-
-        // Create diamond sparkles
-        function createDiamondSparkle() {
-            const container = document.getElementById('diamondSparkles');
-            const sparkles = ['✨', '💎', '⭐', '✦'];
-            const sparkle = document.createElement('div');
-            sparkle.classList.add('diamond-sparkle');
-            sparkle.innerHTML = sparkles[Math.floor(Math.random() * sparkles.length)];
-            sparkle.style.left = Math.random() * 100 + 'vw';
-            sparkle.style.animationDelay = Math.random() * 5 + 's';
-            sparkle.style.animationDuration = (Math.random() * 4 + 8) + 's';
-            
-            container.appendChild(sparkle);
-
-            setTimeout(() => {
-                sparkle.remove();
-            }, 12000);
-        }
-
-        // Generate particles
-        setInterval(createGoldParticle, 800);
-        setInterval(createDiamondSparkle, 1500);
-
-        // Initial batch
-        for (let i = 0; i < 20; i++) {
-            setTimeout(createGoldParticle, i * 200);
-            setTimeout(createDiamondSparkle, i * 400);
-        }
-
-        // Reveal final message
-        function revealFinalMessage() {
-            const finalMessage = document.getElementById('finalRevelation');
-            const button = document.querySelector('.royal-button');
-            
-            if (finalMessage.style.display === 'none' || !finalMessage.style.display) {
-                finalMessage.style.display = 'block';
-                button.style.display = 'none';
-                
-                // Create gold explosion
-                createGoldExplosion();
-                
-                // Smooth scroll
-                setTimeout(() => {
-                    finalMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 100);
-            }
-        }
-
-        // Gold explosion effect
-        function createGoldExplosion() {
-            const icons = ['👑', '💎', '💰', '✨', '⭐', '💖'];
-            
-            for (let i = 0; i < 40; i++) {
-                setTimeout(() => {
-                    const icon = document.createElement('div');
-                    icon.innerHTML = icons[Math.floor(Math.random() * icons.length)];
-                    icon.style.position = 'fixed';
-                    icon.style.left = '50%';
-                    icon.style.top = '50%';
-                    icon.style.fontSize = (Math.random() * 40 + 25) + 'px';
-                    icon.style.pointerEvents = 'none';
-                    icon.style.zIndex = '9999';
-                    icon.style.animation = `goldExplode ${Math.random() * 2 + 2}s ease-out forwards`;
-                    
-                    const angle = (Math.PI * 2 * i) / 40;
-                    const distance = Math.random() * 250 + 150;
-                    icon.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
-                    icon.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
-                    
-                    document.body.appendChild(icon);
-                    
-                    setTimeout(() => {
-                        icon.remove();
-                    }, 4000);
-                }, i * 30);
-            }
-        }
-
-        // Add explosion animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes goldExplode {
-                0% {
-                    transform: translate(-50%, -50%) scale(0) rotate(0deg);
-                    opacity: 1;
-                }
-                50% {
-                    opacity: 1;
-                }
-                100% {
-                    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5) rotate(720deg);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Add hover effect to crown
-        const crown = document.querySelector('.crown-icon');
-        crown.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.2) rotate(10deg)';
-            this.style.transition = 'transform 0.4s ease';
-        });
-        crown.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1) rotate(0deg)';
-        });
-    </script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Quest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(160deg,#fff4d6,#d9f0ff);min-height:100vh;color:#23304a;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px #0002;max-width:640px;width:100%;padding:28px;text-align:center}
+h1{margin:0 0 6px;font-size:2.2rem}p{font-size:1.1rem}
+.btn{display:block;width:100%;margin:10px 0;padding:16px;font-size:1.2rem;border:3px solid #4a7bd0;background:#fff;color:#23304a;border-radius:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#eaf2ff}.go{background:#4a7bd0;color:#fff}.go:hover{background:#3866b8}
+.bar{height:12px;background:#e6ecf5;border-radius:8px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:#2ec27e;width:0;transition:width .3s}
+.q{font-size:1.4rem;font-weight:bold;margin:12px 0 18px;min-height:60px}.meta{display:flex;justify-content:space-between;font-size:.95rem;color:#5b6b88}
+.ok{background:#c9f4dc!important;border-color:#2ec27e!important}.no{background:#ffd6d6!important;border-color:#e05252!important}
+.big{font-size:3rem}.rev{text-align:left;background:#f6f8fc;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:1rem}
+</style></head><body><div class="card" id="app"></div>
+<script>
+// Format: "question|correct|wrong|wrong|wrong"
+const SETS={
+Michael:[
+"Which number is the smallest?|93|309|390|903",
+"How many sides does a quadrilateral have?|4|3|5|6",
+"Which shape has no corners?|circle|square|triangle|rectangle",
+"When a whole is cut into 3 equal parts, each part is called…|a third|a half|a quarter|a fifth",
+"Which fraction is equal to one whole?|4/4|1/4|3/4|2/4",
+"Which is the longest?|1 metre|50 centimetres|20 centimetres|1 centimetre",
+"How many grams are in 1 kilogram?|1,000|100|10|10,000",
+"How many hours are there from 9 am to 1 pm?|4|3|5|8",
+"The short hand points to 3 and the long hand points to 12. What time is it?|3:00|12:03|3:12|12:15",
+"Which day is 2 days after Monday?|Wednesday|Tuesday|Thursday|Friday",
+"What is the missing number? 7 + __ = 15|8|7|9|22",
+"What is the missing number? __ − 6 = 9|15|3|14|16",
+"What is the missing number? 5 × __ = 35|7|6|8|30",
+"What is the missing number? __ ÷ 3 = 4|12|7|1|9",
+"How many tens are in 70?|7|70|10|1",
+"How many hundreds are in 800?|8|80|800|1",
+"Which number has 4 hundreds, 0 tens and 9 ones?|409|490|940|4,009",
+"Which number is between 200 and 300?|250|199|301|350",
+"Which number is 1,000 more than 2,500?|3,500|2,600|12,500|3,000",
+"Write fifty-six as a number.|56|65|506|560",
+"How do you write 305 in words?|three hundred five|thirty-five|three hundred fifty|three thousand five",
+"Which of these numbers is odd?|91|64|70|88",
+"How many sides do 2 triangles have altogether?|6|5|4|8",
+"How many legs do 5 dogs have altogether?|20|15|10|25",
+"How many wheels do 4 bicycles have altogether?|8|4|6|12",
+"Which is true?|4 × 5 = 5 × 4|4 × 5 = 4 + 5|4 × 5 = 54|4 × 5 = 45",
+"Which multiplication matches 5 + 5 + 5?|3 × 5|5 × 5|5 × 15|3 + 5",
+"Round 365 to the nearest hundred.|400|300|370|360",
+"Round 842 to the nearest ten.|840|850|800|900",
+"What is the perimeter of a triangle with sides 4 cm, 5 cm and 6 cm?|15 cm|10 cm|20 cm|120 cm",
+"How many hours are in 2 days?|48|24|36|44",
+"What is double 35?|70|65|75|60",
+"What is half of 70?|35|30|45|40",
+"What is a third of 18?|6|9|3|5",
+"3 × 7 = ?|21|20|14|28",
+"11 × 10 = ?|110|99|120|121",
+"11 × 3 = ?|33|32|22|34",
+"12 × 7 = ?|84|96|83|94",
+"10 × 12 = ?|120|108|110|121",
+"6 × 9 = ?|54|45|64|60",
+"7 × 9 = ?|63|72|56|62",
+"10 × 11 = ?|110|120|111|100",
+"2 × 11 = ?|22|11|21|33",
+"9 × 4 = ?|36|37|35|40",
+"10 × 6 = ?|60|70|50|59",
+"5 × 6 = ?|30|29|25|24",
+"10 × 9 = ?|90|100|91|81",
+"9 × 10 = ?|90|91|100|81",
+"9 × 3 = ?|27|37|36|18",
+"8 × 9 = ?|72|73|82|64",
+"5 × 8 = ?|40|48|50|39",
+"5 × 5 = ?|25|24|20|26",
+"28 ÷ 7 = ?|4|3|14|7",
+"50 ÷ 10 = ?|5|6|15|7",
+"16 ÷ 4 = ?|4|5|3|2",
+"32 ÷ 8 = ?|4|14|6|5",
+"24 ÷ 8 = ?|3|2|1|13",
+"90 ÷ 10 = ?|9|10|7|8",
+"27 ÷ 3 = ?|9|19|11|10",
+"88 ÷ 8 = ?|11|8|12|21",
+"80 ÷ 10 = ?|8|6|18|10",
+"24 ÷ 2 = ?|12|11|22|14",
+"108 ÷ 9 = ?|12|10|22|14",
+"48 ÷ 4 = ?|12|13|4|22",
+"181 + 493 = ?|674|574|675|684",
+"576 + 355 = ?|931|932|921|941",
+"632 + 347 = ?|979|969|978|980",
+"337 + 106 = ?|443|444|442|433",
+"128 + 461 = ?|589|590|489|599",
+"670 + 293 = ?|963|973|962|863",
+"31 + 21 = ?|52|42|50|54",
+"22 + 63 = ?|85|84|87|83",
+"50 + 19 = ?|69|79|71|68",
+"23 + 15 = ?|38|28|40|48",
+"398 − 161 = ?|237|238|227|137",
+"622 − 500 = ?|122|121|222|112",
+"922 − 321 = ?|601|591|611|701",
+"683 − 541 = ?|142|152|141|132",
+"359 − 212 = ?|147|47|146|137",
+"59 − 37 = ?|22|21|12|20",
+"52 − 46 = ?|6|7|5|8",
+"47 − 13 = ?|34|44|32|33",
+"41 − 24 = ?|17|27|16|15",
+"64 − 26 = ?|38|36|39|48",
+"Ngozi has 91 marbles and wins 65 more. How many marbles does Ngozi have now?|156|155|65|166",
+"Tunde has 89 marbles and wins 76 more. How many marbles does Tunde have now?|165|155|76|175",
+"Funke has 90 marbles and wins 19 more. How many marbles does Funke have now?|109|119|108|99",
+"Ade has 21 marbles and wins 46 more. How many marbles does Ade have now?|67|46|21|68",
+"A shop had 162 books and sold 107. How many books are left?|55|54|65|269",
+"A shop had 155 books and sold 106. How many books are left?|49|59|39|50",
+"A shop had 139 books and sold 39. How many books are left?|100|101|178|110",
+"A shop had 61 books and sold 37. How many books are left?|24|14|25|34",
+"There are 3 rows of chairs with 5 chairs in each row. How many chairs are there?|15|10|14|18",
+"There are 3 rows of chairs with 7 chairs in each row. How many chairs are there?|21|31|24|20",
+"There are 6 rows of chairs with 6 chairs in each row. How many chairs are there?|36|35|42|37",
+"There are 3 rows of chairs with 4 chairs in each row. How many chairs are there?|12|15|8|7",
+"15 sweets are shared equally among 5 children. How many sweets does each child get?|3|4|5|1",
+"35 sweets are shared equally among 7 children. How many sweets does each child get?|5|35|7|6",
+"63 sweets are shared equally among 9 children. How many sweets does each child get?|7|6|8|63",
+"56 sweets are shared equally among 8 children. How many sweets does each child get?|7|56|8|5"],
+Michelle:[
+"Which number is equal to 3/4?|0.75|0.34|0.43|7.5",
+"What is 1/8 as a decimal?|0.125|0.18|0.8|1.8",
+"0.6 as a fraction in simplest form is…|3/5|1/6|6/100|3/6",
+"Which is an improper fraction?|7/4|3/7|1/2|4/9",
+"3 1/2 as an improper fraction is…|7/2|6/2|5/2|4/2",
+"5/3 as a mixed number is…|1 2/3|1 1/3|2 1/3|3 2/5",
+"Which decimal is the greatest?|4.5|4.05|4.005|4.055",
+"In 3.472, what is the value of the digit 7?|7 hundredths|7 tenths|7 thousandths|7 ones",
+"8 × 0.1 = ?|0.8|8.1|80|0.08",
+"What is the product of 12 and 12?|144|122|124|24",
+"Which number is divisible by 3?|123|124|125|127",
+"Which number is divisible by 9?|486|487|488|490",
+"What are all the factors of 12?|1, 2, 3, 4, 6, 12|1, 2, 3, 6, 12|2, 4, 6, 12|1, 3, 4, 12",
+"What is the greatest common factor of 24 and 36?|12|6|8|4",
+"What is the lowest common multiple of 3 and 5?|15|8|30|10",
+"Which number is a square number?|64|48|72|80",
+"5³ = ?|125|15|25|75",
+"4 × 10² = ?|400|40|1,600|80",
+"How many lines of symmetry does a square have?|4|2|1|8",
+"A regular hexagon has 6 equal sides of 7 cm. What is its perimeter?|42 cm|13 cm|49 cm|36 cm",
+"What is the area of a rectangle 12 cm by 7 cm?|84 cm²|38 cm²|19 cm²|74 cm²",
+"A parallelogram has a base of 9 cm and a height of 4 cm. What is its area?|36 cm²|13 cm²|18 cm²|26 cm²",
+"What is the volume of a cuboid 6 cm × 5 cm × 2 cm?|60 cm³|13 cm³|30 cm³|120 cm³",
+"A full turn is how many degrees?|360°|180°|90°|270°",
+"An angle smaller than 90° is called…|acute|obtuse|right|straight",
+"A quarter turn is how many degrees?|90°|45°|180°|30°",
+"Two angles lie on a straight line. One is 110°. What is the other?|70°|80°|60°|250°",
+"4.2 km is how many metres?|4,200|420|42|42,000",
+"3 litres is how many millilitres?|3,000|300|30|30,000",
+"2.5 hours is how many minutes?|150|125|250|145",
+"3/4 of an hour is how many minutes?|45|30|40|50",
+"Which is the best estimate of 398 × 5?|2,000|200|1,000|4,000",
+"What is the mean of 5, 7, 9, 11 and 13?|9|8|10|45",
+"What is the median of 2, 8, 4, 10 and 6?|6|4|8|5",
+"A fair coin is tossed. What is the probability of heads?|1/2|1/3|1|2",
+"A fair die is rolled. What is the probability of rolling a 6?|1/6|6|1/3|1/2",
+"18/24 in simplest form is…|3/4|9/12|2/3|6/8",
+"Which fraction is NOT equal to 1/2?|3/5|4/8|5/10|10/20",
+"100 − 0.01 = ?|99.99|99.9|99.09|90.99",
+"What is 1/2 of 0.8?|0.4|0.04|4|0.2",
+"If x + 9 = 25, then x = ?|16|34|15|17",
+"What is 2a + 1 when a = 5?|11|10|15|8",
+"Which number is between 0.3 and 0.4?|0.35|0.25|0.45|0.5",
+"How many faces does a triangular prism have?|5|3|6|4",
+"22 × 11 = ?|242|342|142|232",
+"35 × 20 = ?|700|600|710|800",
+"20 × 14 = ?|280|270|300|266",
+"36 × 19 = ?|684|584|665|674",
+"43 × 14 = ?|602|612|702|502",
+"49 × 22 = ?|1,078|978|1,178|1,068",
+"236 × 9 = ?|2,124|2,134|2,224|2,024",
+"360 × 7 = ?|2,520|2,530|2,880|2,510",
+"191 × 4 = ?|764|774|760|955",
+"403 × 6 = ?|2,418|2,821|2,428|2,518",
+"276 ÷ 6 = ?|46|36|48|45",
+"612 ÷ 9 = ?|68|69|58|70",
+"216 ÷ 4 = ?|54|44|64|56",
+"490 ÷ 7 = ?|70|80|69|71",
+"512 ÷ 8 = ?|64|54|63|66",
+"744 ÷ 8 = ?|93|94|103|83",
+"432 ÷ 8 = ?|54|53|56|64",
+"138 ÷ 3 = ?|46|36|45|47",
+"22.3 + 9.57 = ?|31.87|31.77|31.88|31.97",
+"12.3 + 7.56 = ?|19.86|19.76|18.86|29.86",
+"24.5 + 6.32 = ?|30.82|30.72|29.82|30.81",
+"28.6 + 8.92 = ?|37.52|36.52|37.53|37.51",
+"51.1 − 25.87 = ?|25.23|24.23|35.23|25.24",
+"83.4 − 28.94 = ?|54.46|55.46|54.45|53.46",
+"72.9 − 2.87 = ?|70.03|70.13|71.03|69.03",
+"65.1 − 15.28 = ?|49.82|49.92|49.81|49.72",
+"9 × 1.5 = ?|13.5|14|14.5|12.5",
+"9 × 2.5 = ?|22.5|225|21.5|23.5",
+"7 × 0.25 = ?|1.75|0.75|1.25|2.75",
+"8 × 1.5 = ?|12|11|1.2|12.5",
+"6 × 2.5 = ?|15|1.5|14.5|150",
+"23.1 ÷ 7 = ?|3.3|0.33|33|2.3",
+"26.6 ÷ 7 = ?|3.8|3.9|4.8|2.8",
+"54.6 ÷ 7 = ?|7.8|78|7.9|7.7",
+"32.8 ÷ 4 = ?|8.2|82|0.82|8.1",
+"2/8 + 5/8 = ?|7/8|1/2|7/16|9/16",
+"2/5 + 2/5 = ?|4/5|1/5|1/1|2/5",
+"7/10 − 4/10 = ?|3/10|2/5|6/5|9/10",
+"9/11 − 1/11 = ?|8/11|10/11|4/11|9/11",
+"1/6 + 8/12 = ?|5/6|3/4|3/2|1/8",
+"2/5 + 3/10 = ?|7/10|1/3|3/5|1/1",
+"2/6 + 2/12 = ?|1/2|2/9|5/12|2/3",
+"2/3 + 1/6 = ?|5/6|1/3|2/3|1/1",
+"What is 25% of 200?|50|150|25|60",
+"What is 30% of 80?|24|29|34|14",
+"What is 30% of 500?|150|140|75|160",
+"What is 75% of 160?|120|40|130|60",
+"What is 40% of 400?|160|150|165|80",
+"What is 10% of 500?|50|25|450|60",
+"Emeka buys 6 notebooks at ₦1,500 each. How much does Emeka pay in all?|9,000|7,500|10,500|9,100",
+"Funke buys 4 notebooks at ₦450 each. How much does Funke pay in all?|1,800|1,350|1,900|2,800",
+"Tunde buys 7 notebooks at ₦1,500 each. How much does Tunde pay in all?|10,500|9,000|10,400|10,600",
+"A tank holds 400 litres. It is 50% full. How many litres are in the tank?|200|210|400|205",
+"A tank holds 60 litres. It is 50% full. How many litres are in the tank?|30|20|40|60",
+"Ngozi walks 4.5 km every day for 4 days. How many kilometres is that in all?|18|17|19|1.8",
+"A box holds 24 pens. How many boxes are needed to pack 153 pens?|7|9|5|6"]
+};
+const $=id=>document.getElementById(id),app=$("app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let name,qs,i,score,wrong;
+function home(){app.innerHTML=`<div class="big">➕✖️</div><h1>Math Quest</h1><p>100 fun maths questions. Take your time and do your best!</p><p><b>Who is playing?</b></p><button class="btn go" onclick="start('Michael')">I'm Michael</button><button class="btn go" onclick="start('Michelle')">I'm Michelle</button>`}
+function start(n){name=n;qs=shuf(SETS[n]).map(s=>{const p=s.split("|");return{q:p[0],a:p[1],o:shuf(p.slice(1))}});i=0;score=0;wrong=[];show()}
+function show(){const x=qs[i];app.innerHTML=`<div class="meta"><span>${name}</span><span>Question ${i+1} of ${qs.length}</span><span>⭐ ${score}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><div class="q">${x.q}</div>${x.o.map((o,k)=>`<button class="btn" data-k="${k}">${o}</button>`).join("")}`;
+app.querySelectorAll("button").forEach(b=>b.onclick=()=>pick(b))}
+function pick(b){const x=qs[i],c=b.textContent===x.a;app.querySelectorAll("button").forEach(z=>{z.disabled=true;if(z.textContent===x.a)z.classList.add("ok")});
+if(c)score++;else{b.classList.add("no");wrong.push(x)}
+setTimeout(()=>{i++;i<qs.length?show():end()},c?600:1400)}
+function end(){const p=Math.round(score/qs.length*100),m=p>=90?"Superstar! 🌟":p>=70?"Great job! 🎉":p>=50?"Good effort! 👍":"Keep practising, you'll get there! 💪";
+app.innerHTML=`<div class="big">🏆</div><h1>${m}</h1><p>${name}, you got <b>${score} out of ${qs.length}</b> (${p}%).</p><button class="btn go" onclick="start(name)">Try again</button><button class="btn" onclick="home()">Back to start</button>${wrong.length?`<h3>Let's review</h3>`+wrong.map(w=>`<div class="rev">${w.q}<br>✅ <b>${w.a}</b></div>`).join(""):"<p>Perfect score! 🎊</p>"}`}
+home();
+</script></body></html>
